@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-/**
+/*
  * Display a listing of the resource.
  */
 public function index()
@@ -45,7 +45,7 @@ public function store(Request $request)
     $blog->content = $request->content;
     $blog->save();
 
-    return redirect()->route('blogs.index');
+    return redirect()->route('blogs.index')->with('success', 'Blog created successfully!');
 
 }
 
@@ -70,23 +70,24 @@ public function edit(Blog $blog)
  */
 public function update(Request $request, Blog $blog)
 {
-        $request->validate([
-        'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+    $validated = $request->validate([
+        'image' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048',
         'title' => 'required',
         'content'=> 'required',
     ]);
 
-    $image = $request->file('image');
-    $imageName = time().'.'. $image->getClientOriginalExtension();
-    $image->move(public_path('images'), $imageName);
+    if ($request->hasFile('image')) {
+        $image = $request->file('image');
+        $imageName = time().'.'. $image->getClientOriginalExtension();
+        $image->move(public_path('images'), $imageName);
+        $blog->image = $imageName;
+    }
 
-    
-    $blog->image = $imageName;
-    $blog->title = $request->title;
-    $blog->content = $request->content;
+    $blog->title = $validated['title'];
+    $blog->content = $validated['content'];
     $blog->save();
 
-    return redirect()->route('blogs.index');
+    return redirect()->route('blogs.index')->with('success', 'Blog updated successfully!');
 }
 
 /**

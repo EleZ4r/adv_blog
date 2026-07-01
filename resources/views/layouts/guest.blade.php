@@ -14,12 +14,12 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            
-            <div class="">
+    <body class="font-sans text-[#F8EFE6] antialiased bg-[radial-gradient(circle_at_top,_#162127,_#0C1519_75%,_#0C1519_100%)]">
+        <div class="min-h-screen px-4 py-10 sm:px-6 lg:px-8">
+            <div class="mx-auto w-full max-w-6xl">
                 {{ $slot }}
             </div>
-            <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
     </body>
 </html>

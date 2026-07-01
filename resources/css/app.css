@@ -4,3 +4,73 @@
 @import "flowbite/src/themes/default";
 @plugin "flowbite/plugin";
 @source "../../node_modules/flowbite";
+
+@layer base {
+  body {
+    @apply bg-[#0C1519] text-[#F8EFE6];
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #A6927A;
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .blog-card {
+    @apply rounded-[2rem] border border-[#3A3534] bg-[#0b171d]/90 shadow-[0_36px_90px_-50px_rgba(0,0,0,0.9)];
+  }
+
+  .blog-panel {
+    @apply relative overflow-hidden rounded-[3rem] border border-[#3A3534] bg-gradient-to-br from-[#0d1620]/95 via-[#121b22]/90 to-[#0b1217]/95 shadow-[0_28px_90px_-40px_rgba(0,0,0,0.8)];
+  }
+
+  .blog-input {
+    @apply block w-full rounded-3xl border border-[#3A3534] bg-[#0C1519]/80 px-4 py-3 text-[#F8EFE6] placeholder:text-[#A6927A] focus:border-[#CF9D7B] focus:ring-2 focus:ring-[#724B39]/30 outline-none transition;
+  }
+
+  .blog-label {
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-[#CF9D7B];
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center rounded-full bg-[#724B39] px-6 py-3 text-sm font-semibold text-[#F8EFE6] shadow-lg shadow-[#724B39]/30 hover:bg-[#CF9D7B] transition;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center rounded-full border border-[#3A3534] bg-[#162127]/95 px-6 py-3 text-sm font-semibold text-[#F8EFE6] hover:bg-[#0F1D24] transition;
+  }
+
+  .danger-button {
+    @apply inline-flex items-center justify-center rounded-full bg-[#b53d2d] px-6 py-3 text-sm font-semibold text-[#F8EFE6] shadow-lg shadow-[#b53d2d]/30 hover:bg-[#cf9d7b]/80 transition;
+  }
+
+  .editorial-hero {
+    @apply relative overflow-hidden rounded-[3rem] border border-[#3A3534] bg-[#09131a]/95 p-10 text-[#F8EFE6] shadow-[0_30px_100px_-60px_rgba(0,0,0,0.95)];
+  }
+
+  .feature-card {
+    @apply overflow-hidden rounded-[2rem] border border-[#3A3534] bg-[#0b161f]/95 shadow-[0_28px_90px_-50px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:-translate-y-1;
+  }
+
+  .issue-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-[#3A3534] bg-[#131d22]/85 px-4 py-2 text-xs uppercase tracking-[0.35em] text-[#CF9D7B];
+  }
+
+  .story-shell {
+    @apply rounded-[2rem] border border-[#3A3534] bg-[#131d22]/90 p-10 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.85)];
+  }
+
+  .editorial-note {
+    @apply rounded-[1.75rem] border border-[#3A3534] bg-[#0C1519]/90 p-6 text-[#D8B48D];
+  }
+
+  .form-shell {
+    @apply rounded-[2rem] border border-[#3A3534] bg-[#0B141B]/95 p-10 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.8)];
+  }
+
+  .step-pill {
+    @apply inline-flex items-center rounded-full bg-[#131d22]/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-[#CF9D7B];
+  }
+}
